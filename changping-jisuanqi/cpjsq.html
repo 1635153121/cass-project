@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>昌平系统计算器</title>
+     <link rel="stylesheet" href="css/cpjsq.css">
+    <link rel="stylesheet" href="js/layui/css/layui.css">
+    <meta http-equiv="Permissions-Policy" content="attribution-reporting 'self'; run-ad-auction 'self'; join-ad-interest-group 'self'; browsing-topics 'self'">
+    <meta name=“viewport“ content=“width=device-width, initial-scale=1.0, minimum-scale=0.5, maximum-scale=2.0,
+          user-scalable=yes“/>
+
+
+</head>
+<body>
+<div id="modal" class="modal" onclick="hideModal()">
+  <img id="modal-image" class="modal-image">
+</div>
+<style>
+    button{
+        background-color: #16b777;
+        color: white;
+    }
+    select{
+        margin: 0.3%  0 0% 3%;
+        background: #16b777;
+        width: 15%;
+        height: 5%;
+        color: white;
+        font-size: large;
+    }
+    .hidden {
+            display: none;
+        }
+    td,th{
+            text-align: center;
+           padding: 5px;
+        }
+    table{
+        border-right: 1px solid #ffffff;
+        border-bottom: 1px solid #ffffff;
+        text-align: center;
+    }
+    table th {
+        border-left: 1px solid #ffffff;
+        border-top: 1px solid #ffffff;
+    }
+    table td {
+        border-left: 1px solid #ffffff;
+        border-top: 1px solid #ffffff;
+    }
+    </style>
+<style>
+        /* 样式可以根据你的需要进行调整 */
+        .left-div {
+            float: left;
+            width: 30%;
+            background-color: #0d325f;
+            padding: 20px;
+        }
+
+        .right-div {
+            float: right;
+            width: 60%;
+            height: auto;
+            background-color: #0d325f;
+            padding: 20px;
+        }
+    </style>
+
+<script>
+         function showDiv() {
+            const select = document.getElementById("mySelect");
+            const selectedValue = select.value;
+            const divs = document.querySelectorAll("div[id^='div']");
+
+            divs.forEach((div) => {
+                if (div.id === selectedValue) {
+                    div.style.display = "block";
+                } else {
+                    div.style.display = "none";
+                }
+            });
+        }
+    </script>
+<style>
+   .modal {
+      display: none;
+      position: fixed;
+      z-index: 9999;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.8);
+   }
+    select,td,table,img{
+        border-radius: 10px 10px 10px 10px;
+    }
+    input{
+        width: 40%;
+    }
+   .modal-image {
+      display: block;
+      max-width: 90%;
+      max-height: 90%;
+      margin: auto;
+      margin-top: 5%;
+   }
+</style>
+<script>
+   function showModal(image) {
+      var modal = document.getElementById("modal");
+      var modalImage = document.getElementById("modal-image");
+      modal.style.display = "block";
+      modalImage.src = image.src;
+   }
+
+   function hideModal() {
+      var modal = document.getElementById("modal");
+      modal.style.display = "none";
+   }
+</script>
+<div class="content-body">
+
+
+    <div class="content">
+        <div class="content-con">
+
+                 <select  id="mySelect" onchange="showDiv()">
+                    <option value="">请选择一个表格</option>
+                    <option value="div1">秸秆资源量测算</option>
+                     <option value="div2">尾菜（鲜重）资源量测算</option>
+                     <option value="div3">林果剪枝资源量测算</option>
+                </select>
+
+                        <!-- div1 -->
+                <div id="div1" class="hidden">
+
+                    <div class="public-title">秸秆资源量测算</div>
+                    <div class="top-body" style="text-align: center">
+                        <img class="qqq" src="img/jgs.png" style="width: 400px;height: 100px;" onclick="showModal(this)">
+                        <img class="qqq" src="img/jgs2.png" style="width: 400px;height: 100px;" onclick="showModal(this)">
+                    </div>
+                <div class="right-div" ><table  style="width: auto;height: auto;margin-left: -15%;margin-right: auto  " >
+        <tr>
+            <th>种类</th>
+            <th>种植面积</th>
+            <th>单位产量</th>
+            <th>草谷比&nbsp&nbsp&nbsp</th>
+            <th>可收集系数</th>
+        </tr>
+        <tr>
+            <td class="fixed-column">玉米</td>
+            <td><input type="number" id="ymmj"></td>
+            <td><input type="number" id="ymcl"></td>
+            <td>1.04</td>
+            <td>0.96</td>
+        </tr>
+        <tr>
+            <td class="fixed-column">青贮玉米</td>
+            <td><input type="number" id="qzymmj"></td>
+            <td><input type="number" id="qzymcl"></td>
+            <td>0.38</td>
+            <td>1</td>
+        </tr>
+                    <tr>
+            <td class="fixed-column">小麦</td>
+            <td ><input type="number" id="xmmj"></td>
+            <td><input type="number" id="xmcl"></td>
+            <td>1.28</td>
+            <td>0.96</td>
+        </tr>
+                    <tr>
+            <td class="fixed-column">甘薯</td>
+            <td ><input type="number" id="gsmj"></td>
+            <td><input type="number" id="gscl"></td>
+            <td>0.22</td>
+            <td>0.98</td>
+        </tr>
+                    <tr>
+            <td class="fixed-column">土豆</td>
+            <td ><input type="number" id="tdmj"></td>
+            <td><input type="number" id="tdcl"></td>
+            <td>0.13</td>
+            <td>0.98</td>
+        </tr>
+                    <tr>
+            <td class="fixed-column">豆类</td>
+            <td ><input type="number" id="dlmj"></td>
+            <td><input type="number" id="dlcl"></td>
+            <td>1.46</td>
+            <td>0.95</td>
+        </tr>
+    </table>
+                    <button style="width:10%;height:5%;position:relative;margin: 1% 20%  1% 20%" onclick="calculate1()">提交</button>
+                    <table style="width: 100%;height: auto;margin-left: -30%;margin-right: auto  " >
+                    <tr>
+                        <th>指标</th>
+                        <th>玉米</th>
+            <th>青贮玉米</th>
+            <th>小麦</th>
+            <th>甘薯</th>
+            <th>土豆</th>
+            <th>豆类</th>
+                        <th>汇总</th>
+                    </tr>
+                    <tr>
+                        <td>理论产生量（吨）</td>
+                        <td id="ymcsl"></td>
+                        <td id="qzymcsl"></td>
+                        <td id="xmcsl"></td>
+                        <td id="gscsl"></td>
+                        <td id="tdcsl"></td>
+                        <td id="dlcsl"></td>
+                        <td id="hzcsl"></td>
+                    </tr>
+                    <tr>
+                         <td>可收集量（吨）</td>
+                        <td id="ymksjl"></td>
+                        <td id="qzymksjl"></td>
+                        <td id="xmksjl"></td>
+                        <td id="gsksjl"></td>
+                        <td id="tdksjl"></td>
+                        <td id="dlksjl"></td>
+                        <td id="hzksjl"></td>
+                    </tr>
+                </table>
+
+                </div>
+
+                     </div>
+                        <!-- div2 -->
+                <div id="div2" class="hidden">
+                    <div class="top-body" style="text-align: center">
+                    <div class="public-title">尾菜（鲜重）资源量测算</div>
+                    <div class="top-body" style="text-align: center">
+                        <img class="qqq" src="img/weicai.png" style="width: 400px;height: 100px;" onclick="showModal(this)">
+                        <img class="qqq" src="img/weicai2.png" style="width: 400px;height: 100px;" onclick="showModal(this)">
+                    </div>
+                </div>
+                    <div class="right-div"><table  style="width: auto;height: auto;margin-left: -15%" >
+        <tr>
+            <th>种类</th>
+            <th>种植面积</th>
+            <th>单位产量</th>
+            <th>草谷比&nbsp&nbsp&nbsp</th>
+            <th>可收集系数</th>
+            <th>收获时含水率</th>
+        </tr>
+        <tr>
+            <td class="fixed-column">草莓</td>
+            <td><input type="number" id="cmmj"></td>
+            <td><input type="number" id="cmcl"></td>
+            <td>0.096</td>
+            <td>0.9</td>
+            <td>0.9</td>
+        </tr>
+        <tr>
+            <td class="fixed-column">鲜食玉米</td>
+            <td><input type="number" id="xsymmj"></td>
+            <td><input type="number" id="xsymcl"></td>
+            <td>1.224</td>
+            <td>0.92</td><td>0.8</td>
+        </tr>
+                    <tr>
+            <td class="fixed-column">西甜瓜</td>
+            <td ><input type="number" id="xtgmj"></td>
+            <td><input type="number" id="xtgcl"></td>
+            <td>0.075</td>
+            <td>0.7</td><td>0.95</td>
+        </tr>
+                    <tr>
+            <td class="fixed-column">叶菜类</td>
+            <td ><input type="number" id="yclmj"></td>
+            <td><input type="number" id="yclcl"></td>
+            <td>0.023</td>
+            <td>0.25</td><td>0.8</td>
+        </tr>
+                    <tr>
+            <td class="fixed-column">白菜类</td>
+            <td ><input type="number" id="bclmj"></td>
+            <td><input type="number" id="bclcl"></td>
+            <td>0.023</td>
+            <td>0.9</td><td>0.9</td>
+        </tr>
+                    <tr>
+            <td class="fixed-column">甘蓝类</td>
+            <td ><input type="number" id="gllmj"></td>
+            <td><input type="number" id="gllcl"></td>
+            <td>0.097</td>
+            <td>0.9</td><td>0.9</td>
+        </tr><tr>
+            <td class="fixed-column">根茎类</td>
+            <td ><input type="number" id="gjlmj"></td>
+            <td><input type="number" id="gjlcl"></td>
+            <td>0.047</td>
+            <td>0.7</td><td>0.75</td>
+        </tr><tr>
+            <td class="fixed-column">瓜果类</td>
+            <td ><input type="number" id="gglmj"></td>
+            <td><input type="number" id="gglcl"></td>
+            <td>0.017</td>
+            <td>0.88</td><td>0.95</td>
+        </tr><tr>
+            <td class="fixed-column">菜豆类</td>
+            <td ><input type="number" id="cdlmj"></td>
+            <td><input type="number" id="cdlcl"></td>
+            <td>0.076</td>
+            <td>0.8</td><td>0.85</td>
+        </tr><tr>
+            <td class="fixed-column">茄果类</td>
+            <td ><input type="number" id="qglmj"></td>
+            <td><input type="number" id="qglcl"></td>
+            <td>0.023</td>
+            <td>0.85</td><td>0.95</td>
+        </tr><tr>
+            <td class="fixed-column">葱蒜类</td>
+            <td ><input type="number" id="cslmj"></td>
+            <td><input type="number" id="cslcl"></td>
+            <td>0.01</td>
+            <td>0.7</td><td>0.8</td>
+        </tr><tr>
+            <td class="fixed-column">水生菜类</td>
+            <td ><input type="number" id="ssclmj"></td>
+            <td><input type="number" id="ssclcl"></td>
+            <td>0.04</td>
+            <td>0.5</td><td>0.9</td>
+        </tr><tr>
+            <td class="fixed-column">其他蔬菜</td>
+            <td ><input type="number" id="qtscmj"></td>
+            <td><input type="number" id="qtsccl"></td>
+            <td>0.0396</td>
+            <td>0.8</td><td>0.75</td>
+        </tr>
+    </table>
+                        <button style="width:10%;height:5%;position:relative;margin: 0 20%  0 20%" onclick="calculate2()">提交</button>
+                        <table style="width: auto;height: auto;margin-left: -20%" >
+                    <tr>
+                        <th>指标</th>
+                        <th>草莓</th>
+            <th>鲜食玉米</th>
+            <th>西甜瓜</th>
+            <th>叶菜类</th>
+            <th>白菜类</th>
+            <th>甘蓝类</th>
+                        <th>根茎类</th>
+                        <th>瓜果类</th>
+                        <th>菜豆类</th>
+                        <th>茄瓜类</th>
+                        <th>葱蒜类</th>
+                        <th>水生菜类</th>
+                        <th>其他蔬菜</th>
+                        <th>汇总</th>
+                    </tr>
+                    <tr>
+                        <td>理论产生量（吨）</td>
+                        <td id="cmcsl" class="two"></td>
+                        <td id="xsymcsl" class="two"></td>
+                        <td id="xtgcsl" class="two"></td>
+                        <td id="yclcsl" class="two"></td>
+                        <td id="bclcsl" class="two"></td>
+                        <td id="gllcsl" class="two"></td>
+                        <td id="gjlcsl" class="two"></td>
+                        <td id="gglcsl" class="two"></td>
+                        <td id="cdlcsl" class="two"></td>
+                        <td id="qglcsl" class="two"></td>
+                        <td id="cslcsl" class="two"></td>
+                        <td id="ssclcsl" class="two"></td>
+                        <td id="qtsccsl" class="two"></td>
+                        <td id="hz2csl" class="two"></td>
+                    </tr>
+                    <tr>
+                         <td>可收集量（吨）</td>
+                        <td id="cmksjl" class="two"></td>
+                        <td id="xsymksjl" class="two"></td>
+                        <td id="xtgksjl" class="two"></td>
+                        <td id="yclksjl" class="two"></td>
+                        <td id="bclksjl" class="two"></td>
+                        <td id="gllksjl" class="two"></td>
+                        <td id="gjlksjl" class="two"></td>
+                        <td id="gglksjl" class="two"></td>
+                        <td id="cdlksjl" class="two"></td>
+                        <td id="qglksjl" class="two"></td>
+                        <td id="cslksjl" class="two"></td>
+                        <td id="ssclksjl" class="two"></td>
+                        <td id="qtscksjl" class="two"></td>
+                        <td id="hz2ksjl" class="two"></td>
+                    </tr>
+                </table>
+
+                    </div>
+                </div>
+                        <!-- div3 -->
+                <div id="div3" class="hidden">
+                    <div class="top-body" style="text-align: center">
+                    <div class="public-title">林果剪枝资源量测算</div>
+                    <div class="top-body" style="text-align: center">
+                        <img class="qqq" src="img/gs.png" style="width: 400px;height: 100px;" onclick="showModal(this)">
+                        <img class="qqq" src="img/gs2.png" style="width: 400px;height: 100px;" onclick="showModal(this)">
+                    </div>
+                </div>
+                    <div class="right-div"><table  style="width: auto;height: auto;margin-left: -15%">
+        <tr>
+            <th>种类</th>
+            <th>种植面积</th>
+            <th>单位产量</th>
+            <th>草谷比&nbsp&nbsp&nbsp</th>
+            <th>可收集系数</th>
+        </tr>
+        <tr>
+            <td class="fixed-column">苹果</td>
+            <td ><input type="number" id="pgmj"></td>
+            <td><input type="number" id="pgcl"></td>
+            <td>0.1375</td>
+            <td>0.8</td>
+        </tr>
+        <tr>
+            <td class="fixed-column">梨</td>
+            <td ><input type="number" id="lmj"></td>
+            <td><input type="number" id="lcl"></td>
+            <td>0.132</td>
+            <td>0.8</td>
+        </tr>
+                    <tr>
+            <td class="fixed-column">桃</td>
+            <td ><input type="number" id="tmj"></td>
+            <td><input type="number"id="tcl" ></td>
+            <td>0.206</td>
+            <td>0.8</td>
+        </tr>
+                    <tr>
+            <td class="fixed-column">樱桃</td>
+            <td ><input type="number" id="ytmj"></td>
+            <td><input type="number" id="ytcl"></td>
+            <td>0.0275</td>
+            <td>0.8</td>
+        </tr>
+                    <tr>
+            <td class="fixed-column">李子</td>
+            <td ><input type="number" id="lzmj"></td>
+            <td><input type="number" id="lzcl"></td>
+            <td>0.046</td>
+            <td>0.8</td>
+        </tr>
+                    <tr>
+            <td class="fixed-column">葡萄</td>
+            <td ><input type="number" id="ptmj"></td>
+            <td><input type="number" id="ptcl"></td>
+            <td>0.275</td>
+            <td>0.8</td>
+        </tr><tr>
+            <td class="fixed-column">枣</td>
+            <td ><input type="number" id="zmj"></td>
+            <td><input type="number" id="zcl"></td>
+            <td>0.275</td>
+            <td>0.6</td>
+        </tr><tr>
+            <td class="fixed-column">鲜杏</td>
+            <td ><input type="number" id="xxmj"></td>
+            <td><input type="number" id="xxcl"></td>
+            <td>0.059</td>
+            <td>0.8</td>
+        </tr><tr>
+            <td class="fixed-column">柿子</td>
+            <td ><input type="number" id="szmj"></td>
+            <td><input type="number" id="szcl"></td>
+            <td>0.021</td>
+            <td>0.6</td>
+        </tr><tr>
+            <td class="fixed-column">板栗</td>
+            <td ><input type="number" id="blmj"></td>
+            <td><input type="number" id="blcl"></td>
+            <td>0.052</td>
+            <td>0.6</td>
+        </tr><tr>
+            <td class="fixed-column">核桃</td>
+            <td ><input type="number" id="htmj"></td>
+            <td><input type="number"id="htcl" ></td>
+            <td>0.103</td>
+            <td>0.6</td>
+        </tr><tr>
+            <td class="fixed-column">其他</td>
+            <td ><input type="number" id="qtmj"></td>
+            <td><input type="number"id="qtcl" ></td>
+            <td>0.1833</td>
+            <td>0.8</td>
+        </tr>
+    </table>
+                        <button style="width:10%;height:5%;position:relative;margin: 1% 20%  1% 20%" onclick="calculate3()">提交</button>
+                        <table style="width: auto;height: auto;margin-left: -15%" >
+                    <tr>
+                        <th>指标</th>
+                        <th>苹果</th>
+            <th>梨</th>
+            <th>桃</th>
+            <th>樱桃</th>
+            <th>李子</th>
+            <th>葡萄</th>
+                        <th>枣</th>
+                        <th>鲜杏</th>
+                        <th>柿子</th>
+                        <th>板栗</th>
+                        <th>核桃</th>
+                        <th>其他</th>
+                        <th>汇总</th>
+                    </tr>
+                    <tr>
+                        <td>理论产生量（吨）</td>
+                        <td id="pgcsl"></td>
+                        <td id="lcsl"></td>
+                        <td id="tcsl"></td>
+                        <td id="ytcsl"></td>
+                        <td id="lzcsl"></td>
+                        <td id="ptcsl"></td>
+                        <td id="zcsl"></td>
+                        <td id="xxcsl"></td>
+                        <td id="szcsl"></td>
+                        <td id="blcsl"></td>
+                        <td id="htcsl"></td>
+                        <td id="qtcsl"></td>
+                        <td id="hz3csl"></td>
+                        
+                        
+                    </tr>
+                    <tr>
+                         <td>可收集量（吨）</td>
+                        <td id="pgksjl"></td>
+                        <td id="lksjl"></td>
+                        <td id="tksjl"></td>
+                        <td id="ytksjl"></td>
+                        <td id="lzksjl"></td>
+                        <td id="ptksjl"></td>
+                        <td id="zksjl"></td>
+                        <td id="xxksjl"></td>
+                        <td id="szksjl"></td>
+                        <td id="blksjl"></td>
+                        <td id="htksjl"></td>
+                        <td id="qtksjl"></td>
+                        <td id="hz3ksjl"></td>
+                    </tr>
+                </table>
+                    </div>
+
+                </div>
+
+
+                
+
+
+            <div>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+<script>
+        function calculate1() {
+            var ymmj = document.getElementById("ymmj").value;
+            var ymcl = document.getElementById("ymcl").value;
+            var ymcsl = document.getElementById("ymcsl");
+            ymcsl.innerHTML = (ymmj * ymcl * 1.04).toFixed(2);
+            var ymksjl = document.getElementById("ymksjl");
+            ymksjl.innerText = (ymmj * ymcl * 1.04 * 0.96).toFixed(2);
+
+            var qzymmj = document.getElementById("qzymmj").value;
+            var qzymcl = document.getElementById("qzymcl").value;
+            var qzymcsl = document.getElementById("qzymcsl");
+            qzymcsl.innerHTML = (qzymmj * qzymcl * 0.38).toFixed(2);
+            var qzymksjl = document.getElementById("qzymksjl");
+            qzymksjl.innerHTML = (qzymmj * qzymcl * 0.38).toFixed(2);
+
+            var xmmj = document.getElementById("xmmj").value;
+            var xmcl = document.getElementById("xmcl").value;
+            var xmcsl = document.getElementById("xmcsl");
+            xmcsl.innerHTML = (xmmj * xmcl * 1.28).toFixed(2);
+            var xmksjl = document.getElementById("xmksjl");
+            xmksjl.innerHTML = (xmmj * xmcl * 1.28 * 0.96).toFixed(2);
+
+            var gsmj = document.getElementById("gsmj").value;
+            var gscl = document.getElementById("gscl").value;
+            var gscsl = document.getElementById("gscsl");
+            gscsl.innerHTML = (gsmj * gscl * 0.22).toFixed(2);
+            var gsksjl = document.getElementById("gsksjl");
+            gsksjl.innerHTML = (gsmj * gscl * 0.22 * 0.98).toFixed(2);
+
+            var tdmj = document.getElementById("tdmj").value;
+            var tdcl = document.getElementById("tdcl").value;
+            var tdcsl = document.getElementById("tdcsl");
+            tdcsl.innerHTML = (tdmj * tdcl * 0.13).toFixed(2);
+            var tdksjl = document.getElementById("tdksjl");
+            tdksjl.innerHTML = (tdmj * tdcl * 0.13 * 0.98).toFixed(2);
+
+            var dlmj = document.getElementById("dlmj").value;
+            var dlcl = document.getElementById("dlcl").value;
+            var dlcsl = document.getElementById("dlcsl");
+            dlcsl.innerHTML = (dlmj * dlcl * 1.46).toFixed(2);
+            var dlksjl = document.getElementById("dlksjl");
+            dlksjl.innerHTML = (dlmj * dlcl * 1.46 * 0.95).toFixed(2);
+            var hzcsl = document.getElementById("hzcsl");
+            hzcsl.innerText = (ymmj * ymcl * 1.04 + qzymmj * qzymcl * 0.38 + xmmj * xmcl * 1.28 + gsmj * gscl * 0.22 + tdmj * tdcl * 0.13 + dlmj * dlcl * 1.46).toFixed(2);
+            var hzksjl = document.getElementById("hzksjl");
+            hzksjl.innerText = (ymmj * ymcl * 1.04 * 0.96 + qzymmj * qzymcl * 0.38 + xmmj * xmcl * 1.28 * 0.96 + gsmj * gscl * 0.22 * 0.98 + tdmj * tdcl * 0.13 * 0.98 + dlmj * dlcl * 1.46 * 0.95).toFixed(2);
+
+        }
+    </script>
+<script>
+    function calculate2(){
+            var cmmj = document.getElementById("cmmj").value;
+            var cmcl = document.getElementById("cmcl").value;
+            var cmcsl = document.getElementById("cmcsl");
+            cmcsl.innerHTML =(cmmj*cmcl*0.096/0.1).toFixed(2);
+            var cmksjl = document.getElementById("cmksjl");
+            cmksjl.innerText=(cmmj*cmcl*0.096*0.9/0.1).toFixed(2);
+
+             var xsymmj = document.getElementById("xsymmj").value;
+            var xsymcl = document.getElementById("xsymcl").value;
+            var xsymcsl = document.getElementById("xsymcsl");
+            xsymcsl.innerHTML =(xsymmj*xsymcl*1.224/0.2).toFixed(2);
+            var xsymksjl = document.getElementById("xsymksjl");
+            xsymksjl.innerText=(xsymmj*xsymcl*1.224*0.92/0.2).toFixed(2);
+
+             var xtgmj = document.getElementById("xtgmj").value;
+            var xtgcl = document.getElementById("xtgcl").value;
+            var xtgcsl = document.getElementById("xtgcsl");
+            xtgcsl.innerHTML =(xtgmj*xtgcl*0.075/0.05).toFixed(2);
+            var xtgksjl = document.getElementById("xtgksjl");
+            xtgksjl.innerText=(xtgmj*xtgcl*0.075*0.7/0.05).toFixed(2);
+
+             var yclmj = document.getElementById("yclmj").value;
+            var yclcl = document.getElementById("yclcl").value;
+            var yclcsl = document.getElementById("yclcsl");
+            yclcsl.innerHTML =(yclmj*yclcl*0.023/0.1).toFixed(2);
+            var yclksjl = document.getElementById("yclksjl");
+            yclksjl.innerText=(yclmj*yclcl*0.023*0.25/0.1).toFixed(2);
+
+             var bclmj = document.getElementById("bclmj").value;
+            var bclcl = document.getElementById("bclcl").value;
+            var bclcsl = document.getElementById("bclcsl");
+            bclcsl.innerHTML =(bclmj*bclcl*0.023/0.9).toFixed(2);
+            var bclksjl = document.getElementById("bclksjl");
+            bclksjl.innerText=(bclmj*bclcl*0.023*0.9/0.9).toFixed(2);
+
+             var gllmj = document.getElementById("gllmj").value;
+            var gllcl = document.getElementById("gllcl").value;
+            var gllcsl = document.getElementById("gllcsl");
+            gllcsl.innerHTML =(gllmj*gllcl*0.097/0.1).toFixed(2);
+            var gllksjl = document.getElementById("gllksjl");
+            gllksjl.innerText=(gllmj*gllcl*0.097*0.9/0.1).toFixed(2);
+
+             var gjlmj = document.getElementById("gjlmj").value;
+            var gjlcl = document.getElementById("gjlcl").value;
+            var gjlcsl = document.getElementById("gjlcsl");
+            gjlcsl.innerHTML =(gjlmj*gjlcl*0.047/0.25).toFixed(2);
+            var gjlksjl = document.getElementById("gjlksjl");
+            gjlksjl.innerText=(gjlmj*gjlcl*0.047*0.7/0.25).toFixed(2);
+
+             var gglmj = document.getElementById("gglmj").value;
+            var gglcl = document.getElementById("gglcl").value;
+            var gglcsl = document.getElementById("gglcsl");
+            gglcsl.innerHTML =(gglmj*gglcl*0.017/0.05).toFixed(2);
+            var gglksjl = document.getElementById("gglksjl");
+            gglksjl.innerText=(gglmj*gglcl*0.017*0.88/0.05).toFixed(2);
+
+             var cdlmj = document.getElementById("cdlmj").value;
+            var cdlcl = document.getElementById("cdlcl").value;
+            var cdlcsl = document.getElementById("cdlcsl");
+            cdlcsl.innerHTML =(cdlmj*cdlcl*0.076/0.15).toFixed(2);
+            var cdlksjl = document.getElementById("cdlksjl");
+            cdlksjl.innerText=(cdlmj*cdlcl*0.076*0.8/0.15).toFixed(2);
+
+             var qglmj = document.getElementById("qglmj").value;
+            var qglcl = document.getElementById("qglcl").value;
+            var qglcsl = document.getElementById("qglcsl");
+            qglcsl.innerHTML =(qglmj*qglcl*0.023/0.05).toFixed(2);
+            var qglksjl = document.getElementById("qglksjl");
+            qglksjl.innerText=(qglmj*qglcl*0.023*0.85/0.05).toFixed(2);
+
+             var cslmj = document.getElementById("cslmj").value;
+            var cslcl = document.getElementById("cslcl").value;
+            var cslcsl = document.getElementById("cslcsl");
+            cslcsl.innerHTML =(cslmj*cslcl*0.01/0.2).toFixed(2);
+            var cslksjl = document.getElementById("cslksjl");
+            cslksjl.innerText=(cslmj*cslcl*0.01*0.7/0.2).toFixed(2);
+
+             var ssclmj = document.getElementById("ssclmj").value;
+            var ssclcl = document.getElementById("ssclcl").value;
+            var ssclcsl = document.getElementById("ssclcsl");
+            ssclcsl.innerHTML =(ssclmj*ssclcl*0.04/0.1).toFixed(2);
+            var ssclksjl = document.getElementById("ssclksjl");
+            ssclksjl.innerText=(ssclmj*ssclcl*0.04*0.5/0.1).toFixed(2);
+
+             var qtscmj = document.getElementById("qtscmj").value;
+            var qtsccl = document.getElementById("qtsccl").value;
+            var qtsccsl = document.getElementById("qtsccsl");
+            qtsccsl.innerHTML =(qtscmj*qtsccl*0.04/0.25).toFixed(2);
+            var qtscksjl = document.getElementById("qtscksjl");
+            qtscksjl.innerText=(qtscmj*qtsccl*0.04*0.8/0.25).toFixed(2);
+
+        var hz2csl = document.getElementById("hz2csl");
+            hz2csl.innerText =(cmmj*cmcl*0.096/0.1+xsymmj*xsymcl*1.224/0.2+xtgmj*xtgcl*0.075/0.05+yclmj*yclcl*0.023/0.1+bclmj*bclcl*0.023/0.9+gllmj*gllcl*0.097/0.1+gjlmj*gjlcl*0.047/0.25+gglmj*gglcl*0.017/0.05+cdlmj*cdlcl*0.076/0.15+qglmj*qglcl*0.023/0.05+cslmj*cslcl*0.01/0.2+ssclmj*ssclcl*0.04/0.1+qtscmj*qtsccl*0.04/0.25).toFixed(2);
+           var hz2ksjl = document.getElementById("hz2ksjl");
+            hz2ksjl.innerText =(cmmj*cmcl*0.096*0.9/0.1+xsymmj*xsymcl*1.224*0.92/0.2+xtgmj*xtgcl*0.075*0.7/0.05+yclmj*yclcl*0.023*0.25/0.1+bclmj*bclcl*0.023*0.9/0.9+gllmj*gllcl*0.097*0.9/0.1+gjlmj*gjlcl*0.047*0.7/0.25+gglmj*gglcl*0.017*0.88/0.05+cdlmj*cdlcl*0.076*0.8/0.15+qglmj*qglcl*0.023*0.85/0.05+cslmj*cslcl*0.01*0.7/0.2+ssclmj*ssclcl*0.04*0.5/0.1+ssclmj*ssclcl*0.04*0.5/0.1+qtscmj*qtsccl*0.04*0.8/0.25).toFixed(2);
+    }
+</script>
+<script>
+    function calculate3(){
+         var pgmj = document.getElementById("pgmj").value;
+            var pgcl = document.getElementById("pgcl").value;
+            var pgcsl = document.getElementById("pgcsl");
+            pgcsl.innerHTML = (pgmj * pgcl * 0.1375).toFixed(2);
+            var pgksjl = document.getElementById("pgksjl");
+            pgksjl.innerText = (pgmj * pgcl * 0.1375 * 0.8).toFixed(2);
+            
+             var lmj = document.getElementById("lmj").value;
+            var lcl = document.getElementById("lcl").value;
+            var lcsl = document.getElementById("lcsl");
+            lcsl.innerHTML = (lmj * lcl * 0.132).toFixed(2);
+            var lksjl = document.getElementById("lksjl");
+            lksjl.innerText =(lmj * lcl * 0.132 * 0.8).toFixed(2);
+            
+             var tmj = document.getElementById("tmj").value;
+            var tcl = document.getElementById("tcl").value;
+            var tcsl = document.getElementById("tcsl");
+            tcsl.innerHTML = (tmj * tcl * 0.206).toFixed(2);
+            var tksjl = document.getElementById("tksjl");
+            tksjl.innerText = (tmj * tcl * 0.206 * 0.8).toFixed(2);
+            
+             var ytmj = document.getElementById("ytmj").value;
+            var ytcl = document.getElementById("ytcl").value;
+            var ytcsl = document.getElementById("ytcsl");
+            ytcsl.innerHTML = (ytmj * ytcl * 0.0275).toFixed(2);
+            var ytksjl = document.getElementById("ytksjl");
+            ytksjl.innerText = (ytmj * ytcl * 0.0275 * 0.8).toFixed(2);
+            
+             var lzmj = document.getElementById("lzmj").value;
+            var lzcl = document.getElementById("lzcl").value;
+            var lzcsl = document.getElementById("lzcsl");
+            lzcsl.innerHTML = (lzmj * lzcl * 0.046).toFixed(2);
+            var lzksjl = document.getElementById("lzksjl");
+            lzksjl.innerText = (lzmj * lzcl * 0.046 * 0.8).toFixed(2);
+            
+             var ptmj = document.getElementById("ptmj").value;
+            var ptcl = document.getElementById("ptcl").value;
+            var ptcsl = document.getElementById("ptcsl");
+            ptcsl.innerHTML = (ptmj * ptcl * 0.275).toFixed(2);
+            var ptksjl = document.getElementById("ptksjl");
+            ptksjl.innerText = (ptmj * ptcl * 0.275* 0.8).toFixed(2);
+            
+             var zmj = document.getElementById("zmj").value;
+            var zcl = document.getElementById("zcl").value;
+            var zcsl = document.getElementById("zcsl");
+            zcsl.innerHTML = (zmj * zcl * 0.275).toFixed(2);
+            var zksjl = document.getElementById("zksjl");
+            zksjl.innerText = (zmj * zcl * 0.275 * 0.6).toFixed(2);
+            
+             var xxmj = document.getElementById("xxmj").value;
+            var xxcl = document.getElementById("xxcl").value;
+            var xxcsl = document.getElementById("xxcsl");
+            xxcsl.innerHTML = (xxmj * xxcl * 0.059).toFixed(2);
+            var xxksjl = document.getElementById("xxksjl");
+            xxksjl.innerText = (xxmj * xxcl * 0.059 * 0.8).toFixed(2);
+            
+             var szmj = document.getElementById("szmj").value;
+            var szcl = document.getElementById("szcl").value;
+            var szcsl = document.getElementById("szcsl");
+            szcsl.innerHTML = (szmj * szcl * 0.021).toFixed(2);
+            var szksjl = document.getElementById("szksjl");
+            szksjl.innerText = (szmj * szcl * 0.021* 0.6).toFixed(2);
+            
+             var blmj = document.getElementById("blmj").value;
+            var blcl = document.getElementById("blcl").value;
+            var blcsl = document.getElementById("blcsl");
+            blcsl.innerHTML = (blmj * blcl * 0.052).toFixed(2);
+            var blksjl = document.getElementById("blksjl");
+            blksjl.innerText = (blmj * blcl * 0.052 * 0.6).toFixed(2);
+            
+             var htmj = document.getElementById("htmj").value;
+            var htcl = document.getElementById("htcl").value;
+            var htcsl = document.getElementById("htcsl");
+            htcsl.innerHTML = (htmj * htcl * 0.103).toFixed(2);
+            var htksjl = document.getElementById("htksjl");
+            htksjl.innerText = (htmj * htcl * 0.103* 0.6).toFixed(2);
+            
+             var qtmj = document.getElementById("qtmj").value;
+            var qtcl = document.getElementById("qtcl").value;
+            var qtcsl = document.getElementById("qtcsl");
+            qtcsl.innerHTML = (qtmj * qtcl * 0.1833).toFixed(2);
+            var qtksjl = document.getElementById("qtksjl");
+            qtksjl.innerText = (qtmj * qtcl * 0.1833 * 0.8).toFixed(2);
+            
+            var hz3csl = document.getElementById("hz3csl");
+            hz3csl.innerText =(pgmj * pgcl * 0.1375+ lmj * lcl * 0.132+tmj * tcl * 0.206+ytmj * ytcl * 0.0275+lzmj * lzcl * 0.046+ptmj * ptcl * 0.275+zmj * zcl * 0.275+xxmj * xxcl * 0.059+szmj * szcl * 0.021+blmj * blcl * 0.052+htmj * htcl * 0.103+qtmj * qtcl * 0.1833).toFixed(2);
+        var hz3ksjl = document.getElementById("hz3ksjl");
+            hz3ksjl.innerText =(pgmj * pgcl * 0.1375 * 0.8+lmj * lcl * 0.132 * 0.8+tmj * tcl * 0.206 * 0.8+ytmj * ytcl * 0.0275 * 0.8+lzmj * lzcl * 0.046 * 0.8+ptmj * ptcl * 0.275* 0.8+zmj * zcl * 0.275 * 0.6+xxmj * xxcl * 0.059 * 0.8+szmj * szcl * 0.021* 0.6+blmj * blcl * 0.052 * 0.6+htmj * htcl * 0.103* 0.6+qtmj * qtcl * 0.1833 * 0.8).toFixed(2);
+    }
+
+   /* $("td").each(function(i,el){
+   var td = parseFloat($(el).text());
+   if(!isNaN(td)){
+      $(el).text(td.toFixed(2));
+   }
+});  */
+</script>
+
+</body>
+</html>
